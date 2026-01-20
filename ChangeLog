@@ -1,0 +1,134 @@
+AcOS - ChangeLog
+Last Updated: 08/07/2004
+
+			GNU General Public License
+This file is part of AcOS.
+
+AcOS is free software; you can redistribute it and/or modify
+it under the terms of the GNU General Public License as published by
+the Free Software Foundation; either version 2 of the License, or
+(at your option) any later version.
+
+AcOS is distributed in the hope that it will be useful,
+but WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+GNU General Public License for more details.
+
+You should have received a copy of the GNU General Public License
+along with AcOS; if not, write to the Free Software
+Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
+
+			Copyright 2004 Simon Paulger
+
+Update - Referred to as an improvement or addition to code within the project.
+Bugfix - Fixes of bugs within code.
+Change - Alteration to the project design schema, such as moving content to other files
+         altering how features work etc.
+Doc    - Documentation change/update/deletion
+			
+
+acos-32-0.3.0b-test
+19/02/2005 - Simon Paulger - Bugfix - Bugfix to mmap_read function. ebp now correctly saved, used and restored.
+
+acos-source-0.2.0b-test
+07/08/2004 - Simon Paulger - Bugfix - Bugfix to new function call mechanism. Parameters in function calls
+				      are now caught correctly by the target function correctly in all
+				      functions affected.
+
+08/07/2004 - Simon Paulger - Update - Updated mmap_make function to reflect new function call
+						  changes made to mmap_read.
+
+07/07/2004 - Simon Paulger - Update - mmap_read now uses alternative input and output data.
+						  Read file for more details.
+
+07/07/2004 - Simon Paulger - Update - Functions now use ebp to reference stack items within
+						  handed to them, instead of variables that can not be
+						  freed.
+
+28/05/2004 - Simon Paulger - Update - Updated copyright notices inside install.pl
+
+28/05/2004 - Simon Paulger - Update - Added module handling code into start.asm. Records mods count/address.
+
+28/05/2004 - Simon Paulger - Update - Created mmap_read code. will read the mmap for each allocatable block
+				      	  and return its base/length details.
+
+28/05/2004 - Simon Paulger - BugFix - Fixed divide error exception whilst printing zero denary numbers.
+
+28/05/2004 - Simon Paulger - BugFix - Fixed contents placed on stack but not removed inside denary print function.
+
+28/05/2004 - Simon Paulger - Change - Removed setup_pagetables.asm and relevant code.
+
+28/05/2004 - Simon Paulger - Change - Moved 'remove kernel from memory map' code into memory.asm.
+
+28/05/2004 - Simon Paulger - Change - Removed allocatable memory code from memory_check.asm.
+
+28/05/2004 - Simon Paulger - Change - Removed some unused redudant code from gdt.asm.
+
+28/05/2004 - Simon Paulger - Change - Moved into new cvs module 'acos-32-docs'.
+
+28/05/2004 - Simon Paulger - Change - Moved project into cvs module'acos-32'.
+
+01/04/2004 - Simon Paulger - Update - Clean up of config file of perl variables and install.pl/clean.pl files.
+
+06/02/2004 - Simon Paulger -   Docs - Official SE Documentation started. See docs/ for more details.
+
+06/02/2004 - Simon Paulger - Update - bit64 function moved to lib/bit64 folder. Function will now be apart of 
+				     		  kernel library as a class.
+
+06/02/2004 - Simon Paulger - Update - All memory management files now reside in the same folder under mm/level1/
+
+08/01/2004 - Simon Paulger - Update - pagetables_setup.asm routine started. Will be routine to setup page
+				      	  tables before memory heaps are setup.
+
+08/01/2004 - Simon Paulger - Update - memory.asm file moved to parent directory for better arrangement of
+				      code.
+
+08/01/2004 - Simon Paulger - Update - paging_setup.asm routine started. Will be routine to setup paging
+				      	  mechanisms used by the OS.
+
+08/01/2004 - Simon Paulger - Update - Altered memory.asm routine to allow return codes from heap setup
+				      	  functions for verification that those routines ran correctly.
+
+07/01/2004 - Simon Paulger - Update - Completed high heap memory setup routine to resize high heap on
+				      	  over allocation of the heap itself.
+
+acos-source-0.1.1b-test
+04/11/2003 - Simon Paulger - Update - Decided to remove return codes for print functions inside
+				      	  string.asm altogether. Saved some space as a result as a
+				     	 	  pop instruction must not follow every call to print. Less
+				      	  likely to get stack exceptions from not removing a return code
+				      	  on a highly used function that never gets checked for errors
+				      	  anyway.
+				      
+04/11/2003 - Simon Paulger - Bugfix - Denary print function now resets unit value switch before
+				      	  exiting. Before it would run denary print function once, not
+				      	  reset switch, then the next time the function was called, would
+				      	  imediately jump straight to finish, resulting in not printing.
+
+03/11/2003 - Simon Paulger - Update - AcOS now uses a boot module available from multiboot standard
+				      	  to load a configuration file. It is used to make configuring
+				      	  the OS at first boot easier than loading the file from the hdd.
+				      	  The kernel is thus not required to set settings to load
+				      	  the settings file and then change those settings to reflect the
+				      	  file. Ongoing & TO BE COMPLETED.
+
+03/11/2003 - Simon Paulger - Update - Wrote code to calculate high heap base. Can use either the tmp
+				      	  block variables or the memory map itself.
+
+03/11/2003 - Simon Paulger - Update - Wrote code to calculate high heap size. Size is too large but will
+				      	  be resized after pages are added to the heap to correct.
+
+03/11/2003 - Simon Paulger - Bugfix - Fixed return type of string.asm Returns were only being carried out
+				      	  with the ascii print function. Not hex, denary or binary functions.
+				      	  Results attempts to take data off the stack that were not there when
+				      	  the print function returned to the caller.
+
+13/10/2003 - Simon Paulger - Bugfix - Fixed small error inside start.asm, bootloader name details
+				      	  now saved correctly.
+
+13/10/2003 - Simon Paulger - Update - Removed some un-necessary instructions from gdt.asm
+
+13/10/2003 - Simon Paulger - Bugfix - Fixed fault in denary number printing in string.asm.
+				      	  Printing denary numbers would result in an extra zero padding
+				      	  the end of the number because a compare/jump statement was not
+				      	  put in the correct place.
